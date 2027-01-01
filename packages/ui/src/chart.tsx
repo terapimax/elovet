@@ -1,12 +1,15 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { kg, plainDate } from './format.ts';
 
 type P = { kg: number; measured_on: string; source: string };
 /** Evolução do peso: uma série, com leitura por toque, mouse ou teclado. */
 export function WeightChart({ data }: { data: P[] }) {
   const [at, setAt] = useState<number | null>(null);
-  if (data.length < 2) return null;
-  const W = 640, H = 220, L = 44, R = 16, T = 20, B = 30;
+  const box = useRef<HTMLElement>(null); const [W, setW] = useState(600); const few = data.length < 2;
+  // O desenho usa a largura real, para o texto ter o mesmo tamanho no celular e no computador.
+  useLayoutEffect(() => { const el = box.current; if (!el) return; const o = new ResizeObserver(() => setW(Math.max(240, el.clientWidth))); o.observe(el); setW(Math.max(240, el.clientWidth)); return () => o.disconnect(); }, [few]);
+  if (few) return null;
+  const H = 220, L = 44, R = 16, T = 20, B = 30;
   const t = data.map((d) => Date.parse(d.measured_on)); const v = data.map((d) => d.kg);
   const lo = Math.min(...v), hi = Math.max(...v); const raw = Math.max(hi - lo, hi * 0.08) / 3;
   const mag = 10 ** Math.floor(Math.log10(raw)); const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw)!;
@@ -18,7 +21,7 @@ export function WeightChart({ data }: { data: P[] }) {
   const i = at ?? data.length - 1; const p = data[i]!;
   const near = (px: number) => data.reduce((b, _, j) => (Math.abs(x(j) - px) < Math.abs(x(b) - px) ? j : b), 0);
   return (
-    <figure className="chart">
+    <figure className="chart" ref={box}>
       <figcaption><strong>{kg(p.kg)}</strong><span>{plainDate(p.measured_on)}{p.source === 'tutor' ? ', medido em casa' : ', medido na clínica'}</span></figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" tabIndex={0} aria-label={`Peso de ${kg(v[0]!)} em ${plainDate(data[0]!.measured_on)} até ${kg(v.at(-1)!)} em ${plainDate(data.at(-1)!.measured_on)}`}
         onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setAt(near(((e.clientX - r.left) / r.width) * W)); }} onPointerLeave={() => setAt(null)}

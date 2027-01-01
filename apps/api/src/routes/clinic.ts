@@ -322,6 +322,17 @@ const draft = async (c: C, db: Db) => {
   return r;
 };
 clinic.patch('/prontuarios/:id', async (c) => { vet(c); const b = await body(c, recordFields); await run(c, async (db) => { await draft(c, db); await db.update('records', { id: param(c) }, b); }); return c.json({}); });
+clinic.delete('/prontuarios/:id', async (c) => {
+  vet(c);
+  await run(c, async (db) => {
+    const r = await draft(c, db);
+    if (await db.one('select 1 from prescriptions where record_id=$1 union all select 1 from exams where record_id=$1', [r.id])) throw new Fail(409, 'Este atendimento já tem receita ou exame. Finalize o prontuário em vez de descartar.');
+    await db.run('delete from records where id=$1', [r.id]);
+    if (r.appointment_id) await db.run(`update appointments set status='em_espera' where id=$1 and status='em_atendimento'`, [r.appointment_id]);
+    await audit(db, cid(c), uid(c), 'descartou rascunho', 'prontuario', r.id);
+  });
+  return c.json({});
+});
 clinic.post('/prontuarios/:id/finalizar', async (c) => {
   vet(c);
   const b = await body(c, recordFields.extend({ followups: z.array(z.object({ question: text(200), scheduled_at: instant })).max(10).default([]) }));

@@ -42,7 +42,7 @@ export function PetAvatar({ species, src, size = 44, progress }: { species: stri
       {url ? <img src={url} alt="" /> : <I size={size * 0.5} strokeWidth={1.6} aria-hidden="true" />}
       {progress !== undefined && (
         <svg className="ring" width={size + 14} height={size + 14} viewBox={`${-size / 2 - 7} ${-size / 2 - 7} ${size + 14} ${size + 14}`} aria-hidden="true">
-          <circle r={r} /><circle className="on" r={r} strokeDasharray={`${len * Math.min(1, progress)} ${len}`} transform="rotate(-90)" />
+          <circle r={r} />{progress > 0 && <circle className="on" r={r} strokeDasharray={`${len * Math.min(1, progress)} ${len}`} transform="rotate(-90)" />}
         </svg>)}
     </span>
   );

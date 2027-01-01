@@ -1,7 +1,7 @@
 @import '@fontsource-variable/figtree';
 :root {
   --brand: #0f4c4f; --brand-ink: #fff;
-  --brand-soft: color-mix(in oklab, var(--brand) 9%, #fffdf8); --brand-mid: color-mix(in oklab, var(--brand) 26%, #fffdf8);
+  --brand-soft: oklch(from var(--brand) .945 calc(c * .28) h); --brand-mid: oklch(from var(--brand) .83 calc(c * .55) h);
   --brand-deep: color-mix(in oklab, var(--brand) 82%, #10201f);
   --ivory: #f9f5ec; --sheet: #fffdf8; --line: #e6dfd0; --line-strong: #8d877a;
   --ink: #2a2e30; --ink-2: #5d6163;
@@ -57,7 +57,7 @@ input[type=color] { width: 56px; height: 42px; padding: 4px; background: #fff; b
 .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; } .tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap; } .tabs button:hover { color: var(--ink); } .tabs [aria-current] { color: var(--brand); border-color: var(--brand); font-weight: 600; } .tabs :focus-visible { outline-offset: -3px; }
 .tabs b { margin-left: 6px; font-size: 12px; background: var(--amber-soft); color: var(--amber); border-radius: 99px; padding: 1px 7px; }
 .chart figcaption { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; } .chart figcaption strong { font-size: 24px; font-weight: 600; letter-spacing: -.02em; } .chart figcaption span { color: var(--ink-2); font-size: 14px; } .chart svg { display: block; width: 100%; touch-action: pan-y; border-radius: 6px; }
-.chart text { font-size: 13px; fill: var(--ink-2); } .chart .grid { stroke: var(--line); } .chart .cross { stroke: var(--brand-mid); stroke-width: 1.5; } .chart path { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .chart circle { fill: var(--brand); stroke: var(--sheet); stroke-width: 2.5; }
+.chart text { font-size: 12.5px; fill: var(--ink-2); } .chart .grid { stroke: var(--line); } .chart .cross { stroke: var(--brand-mid); stroke-width: 1.5; } .chart path { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .chart circle { fill: var(--brand); stroke: var(--sheet); stroke-width: 2.5; }
 
 .auth { min-height: 100dvh; display: grid; } .auth.split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .auth aside { background: var(--brand); color: var(--brand-ink); padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; } .auth aside h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; letter-spacing: -.03em; max-width: 14ch; text-wrap: balance; } .auth aside p { margin-top: 18px; max-width: 42ch; opacity: .86; font-size: 16px; }
 .auth main { display: grid; place-items: center; padding: 32px 20px; } .auth-box { width: min(420px, 100%); display: grid; gap: 16px; } .auth-logo { color: var(--brand); margin-bottom: 12px; } .auth.split .auth-logo { display: none; } .auth .lead { color: var(--ink-2); font-size: 16px; margin-top: -8px; } .auth-box .form { margin-top: 8px; grid-template-columns: minmax(0, 1fr); } .auth-box .form-actions .btn { flex: 1; } .auth-links { text-align: center; }

@@ -141,6 +141,12 @@ describe('cuidado', () => {
     await A.c.post(`/clinica/prontuarios/${id}/adendos`, { body: 'Cultura solicitada' });
     expect((await marina.c.get(`/tutor/pets/${marina.pet}`)).records[0].addenda[0].body).toBe('Cultura solicitada');
   });
+  it('rascunho pode ser descartado, prontuário finalizado não', async () => {
+    const { id } = await A.c.post('/clinica/prontuarios', { pet_id: rui.pet });
+    await A.c.ok('DELETE', `/clinica/prontuarios/${id}`);
+    const done = (await A.c.get(`/clinica/pacientes/${marina.pet}`)).records[0].id;
+    expect((await A.c.req('DELETE', `/clinica/prontuarios/${done}`)).status).toBe(409);
+  });
   it('acompanhamento pede contato e vira pendência urgente, uma só vez', async () => {
     await tick(); await tick();
     const f = (await marina.c.get('/tutor/inicio')).followups;
