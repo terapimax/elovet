@@ -1,0 +1,38 @@
+{
+  "name": "elovet",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "db:local": "node scripts/local-db.mjs",
+    "migrate": "npm run migrate -w @elovet/api",
+    "seed": "npm run seed -w @elovet/api",
+    "dev:api": "npm run dev -w @elovet/api",
+    "dev:clinica": "npm run dev -w @elovet/clinica",
+    "dev:tutor": "npm run dev -w @elovet/tutor",
+    "build": "npm run build -w @elovet/clinica && npm run build -w @elovet/tutor",
+    "start": "npm run start -w @elovet/api",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run test -w @elovet/api",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
