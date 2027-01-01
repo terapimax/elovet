@@ -1,6 +1,6 @@
 # Progresso
 
-Especificação: mensagem inicial do projeto. O arquivo `Prompt-Claude-Code-Veterinaria.md` ainda não foi recebido. Quando chegar, compare-o com este registro e ajuste as etapas.
+Especificação principal: a mensagem inicial do projeto. O arquivo `Prompt-Claude-Code-Veterinaria.md`, citado nela, não foi encontrado e não é mais esperado.
 
 ## Etapa 1: integração entre clínica e tutor (concluída em 01/01/2027)
 
