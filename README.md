@@ -2,6 +2,28 @@
 
 Plataforma veterinária para várias clínicas: painel da clínica (`/`) e aplicativo do tutor (`/app`), sobre a mesma API e o mesmo banco.
 
+## Telas
+
+Dados de demonstração.
+
+### Painel da clínica
+
+| Hoje | Agenda |
+|---|---|
+| <img src="docs/telas/painel-hoje.png" alt="Atendimentos e pendências do dia" width="430"> | <img src="docs/telas/painel-agenda.png" alt="Agenda por profissional" width="430"> |
+| **Pacientes e tutores** | **Prontuário** |
+| <img src="docs/telas/painel-pacientes.png" alt="Lista de tutores e animais" width="430"> | <img src="docs/telas/painel-prontuario.png" alt="Prontuário da paciente Luna" width="430"> |
+| **Internação** | **Marca da clínica** |
+| <img src="docs/telas/painel-internacao.png" alt="Paciente internado e boletim" width="430"> | <img src="docs/telas/painel-marca.png" alt="Ajustes de logotipo e cor" width="430"> |
+
+### Aplicativo do tutor
+
+| Início | Cuidados | Orçamento |
+|---|---|---|
+| <img src="docs/telas/app-inicio.png" alt="Início com pergunta pós-consulta" width="260"> | <img src="docs/telas/app-cuidados.png" alt="Doses do dia" width="260"> | <img src="docs/telas/app-orcamento.png" alt="Orçamento para aprovar" width="260"> |
+| **Vacinas** | **Peso** | **Passaporte** |
+| <img src="docs/telas/app-vacinas.png" alt="Carteira de vacinação" width="260"> | <img src="docs/telas/app-peso.png" alt="Gráfico de peso" width="260"> | <img src="docs/telas/app-passaporte.png" alt="Passaporte com QR Code" width="260"> |
+
 ## Rodar
 
 Requer Node 22.18 ou mais novo e PostgreSQL 15 ou mais novo.
