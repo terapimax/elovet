@@ -52,6 +52,8 @@ O `vercel.json` já define tudo: as telas vão para a CDN e a API vira uma funç
 3. Publique. Depois, em **Storage**, crie um banco **Neon** na região de São Paulo e conecte ao projeto.
 4. Em **Deployments**, use **Redeploy** na publicação mais recente. Ela cria as tabelas, o papel restrito e a demonstração.
 
+Sem banco conectado, a publicação vira uma demonstração com dados fictícios e sem login.
+
 Só publicações de produção alteram o banco. Opcional: `SMTP_URL` e `MAIL_FROM` para a recuperação de senha.
 
 ## Testar

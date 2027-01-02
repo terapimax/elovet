@@ -5,7 +5,7 @@ pg.types.setTypeParser(pg.types.builtins.NUMERIC, Number);
 pg.types.setTypeParser(pg.types.builtins.DATE, (v) => v);
 pg.types.setTypeParser(pg.types.builtins.INT8, Number);
 
-export const pool = new pg.Pool({ connectionString: env.DATABASE_URL, max: 10 });
+export const pool = new pg.Pool({ connectionString: env.DATABASE_URL, max: env.DB_POOL_MAX });
 pool.on('error', (e) => console.error('conexão ociosa perdida', e.message));
 
 export type Row = Record<string, any>;

@@ -17,7 +17,17 @@ Especificação principal: a mensagem inicial do projeto. O arquivo `Prompt-Clau
 
 Recuperação de vaga: um cancelamento oferece o horário ao primeiro da fila que caiba nele; recusa ou prazo vencido passa ao próximo.
 
-## Publicação na Vercel (preparada em 02/01/2027)
+## Demonstração no ar (02/01/2027)
+
+Decisão do projeto: publicar primeiro sem banco, só para visualização e aprovação do dono da plataforma.
+
+- Quando não há banco conectado, a publicação vira demonstração: a mesma API roda sobre um PostgreSQL em memória (PGlite, `apps/api/src/demo.ts`) com os dados do `seed`.
+- Abre sem login: o painel como Helena, o app como Marina. Painel e app conversam entre si.
+- O que for alterado é temporário e compartilhado entre os visitantes. Em uso simultâneo, a Vercel pode abrir mais de uma cópia, com dados diferentes.
+- As datas avançam sozinhas, então a agenda de hoje sempre tem atendimentos.
+- Para a versão real, conectar o banco em Storage e publicar de novo. Nada no código precisa mudar.
+
+## Publicação com banco na Vercel (preparada em 02/01/2027)
 
 Build da própria Vercel simulado em cópia limpa, com banco protegido por senha e dono sem superusuário, como no Neon. Falta conferir no ar.
 

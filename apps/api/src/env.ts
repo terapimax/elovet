@@ -34,6 +34,9 @@ export const env = {
   get DATABASE_URL() { return need('DATABASE_URL'); },
   get MIGRATION_DATABASE_URL() { return need('MIGRATION_DATABASE_URL'); },
   get PUBLIC_URL() { return (process.env.PUBLIC_URL ?? 'http://localhost:4000').replace(/\/$/, ''); },
+  /** Demonstração sem banco hospedado: quem chega sem sessão entra com a conta fictícia. Ligada só por vercel.ts. */
+  get DEMO() { return process.env.ELOVET_DEMO === '1'; },
+  get DB_POOL_MAX() { return Number(process.env.DB_POOL_MAX ?? 10); },
   PORT: Number(process.env.PORT ?? 4000),
   SMTP_URL: process.env.SMTP_URL || '',
   MAIL_FROM: process.env.MAIL_FROM || '',

@@ -51,13 +51,17 @@ export async function closeSession(c: Context, scope: Session['scope']) {
   deleteCookie(c, cookieName(scope), { path: '/' });
 }
 
+const demoSession = (scope: Session['scope']) => root.one<Session & { stale: boolean }>(
+  `select u.id user_id, $1::text scope, case when $1 = 'clinica' then m.clinic_id end clinic_id, u.name, u.email, false stale
+   from users u left join memberships m on m.user_id = u.id where u.email = $2 limit 1`, [scope, scope === 'clinica' ? 'helena@demo.elovet' : 'marina@demo.elovet']);
+
 async function load(c: Context, scope: Session['scope']) {
   const t = presented(c, scope);
-  const s = t && await root.one<Session & { stale: boolean }>(
+  const s = (t && await root.one<Session & { stale: boolean }>(
     `select s.user_id, s.scope, s.clinic_id, u.name, u.email, s.last_seen_at < now() - interval '10 min' as stale
-     from sessions s join users u on u.id = s.user_id where s.token_hash=$1 and s.scope=$2 and s.expires_at > now()`, [tokenHash(t), scope]);
+     from sessions s join users u on u.id = s.user_id where s.token_hash=$1 and s.scope=$2 and s.expires_at > now()`, [tokenHash(t), scope])) || (env.DEMO && await demoSession(scope));
   if (!s) throw new Fail(401, 'Sua sessão terminou. Entre novamente.', 'sessao');
-  if (s.stale) await root.run('update sessions set last_seen_at=now() where token_hash=$1', [tokenHash(t)]);
+  if (t && s.stale) await root.run('update sessions set last_seen_at=now() where token_hash=$1', [tokenHash(t)]);
   return s;
 }
 export const requireTutor: MiddlewareHandler<Env> = async (c, next) => { c.set('session', await load(c, 'tutor')); await next(); };
