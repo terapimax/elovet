@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { api, Button, Field, fileUrl, Form, Modal, post, signOut, useAct, whatsapp } from '@elovet/ui';
+import { Install } from '../install.tsx';
 import { useMe } from '../me.ts';
 
 export function Account() {
   const me = useMe(); const [ask, setAsk] = useState<'' | 'prontuario' | 'exclusao'>(''); const { act, busy } = useAct(); const own = me.clinics.filter((c) => c.owner);
   return <><header className="head"><h1>Conta</h1></header><div className="stack">
     {own.length > 0 && <Link className="card plain row" to="/financeiro"><h2 className="grow">Orçamentos e pagamentos</h2><span className="btn line sm">Abrir</span></Link>}
+    <Install />
     <section className="card"><h2>Seus dados</h2><Form submit="Salvar" done="Dados salvos" onSubmit={(v) => api('PATCH', '/tutor/conta', { name: v.name, phone: v.phone })}><Field label="Nome" name="name" defaultValue={me.user.name} autoComplete="name" /><Field label="Celular" name="phone" type="tel" defaultValue={me.user.phone ?? ''} autoComplete="tel" /><Field label="E-mail" name="email" value={me.user.email} readOnly wide /></Form></section>
     {me.clinics.map((c) => <section className="card" key={c.id}><h2>{c.name}</h2>{c.address && <p className="muted">{c.address}</p>}<div className="row wrap">{c.whatsapp && <a className="btn line sm" href={whatsapp(c.whatsapp, 'Olá!')} target="_blank" rel="noreferrer">WhatsApp</a>}{c.phone && <a className="btn line sm" href={`tel:${c.phone}`}>{c.phone}</a>}</div></section>)}
     <section className="card"><h2>Privacidade</h2><div className="links"><button type="button" className="link" disabled={busy} onClick={() => act(async () => { const u = await fileUrl('/tutor/exportar'); const a = document.createElement('a'); a.href = u; a.download = 'meus-dados.json'; a.click(); }, 'Download iniciado')}>Baixar meus dados</button>{own.length > 0 && <><button type="button" className="link" onClick={() => setAsk('prontuario')}>Pedir cópia do prontuário</button><button type="button" className="link" onClick={() => setAsk('exclusao')}>Pedir exclusão dos meus dados</button></>}<Link to="/termos">Termos e privacidade</Link></div></section>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import QR from 'qrcode';
+import { QrCode } from '../qr.tsx';
 import { age, api, Badge, Button, cap, Check, CONDITION, Confirm, Copy, Empty, every, Field, fileUrl, Form, isoDay, kg, Load, Modal, parseNum, PetAvatar, plainDate, post, relDay, shortDateTime, SPECIES, statusTone, toast, upload, UploadButton, useAct, useApi, WeightChart, whatsapp } from '@elovet/ui';
 import { photo, useMe, usePet, type Pet } from '../me.ts';
 
@@ -47,8 +47,8 @@ function Family({ d, p }: { d: any; p: Pet }) {
 function Pass({ d, p }: { d: any; p: Pet }) {
   const { act, busy } = useAct(); const s = d.passport; const [renew, setRenew] = useState(false); const put = (b: object, msg: string) => act(() => api('PUT', `/tutor/pets/${p.id}/passaporte`, { active: s?.active ?? true, show_phone: s?.show_phone ?? true, ...b }), msg);
   if (!s?.active) return <Empty title={`Passaporte de ${p.name}`} action={<Button disabled={busy} onClick={() => put({ active: true }, 'Passaporte ativado')}>Ativar passaporte</Button>}>Um QR Code para a coleira ou a carteira. Quem ler vê a identificação, as vacinas, as alergias e como avisar você. O prontuário não aparece.</Empty>;
-  const url = `${location.origin}/app/p/${s.token}`; const qr = QR.create(url, { errorCorrectionLevel: 'M' }).modules; let path = ''; for (let y = 0; y < qr.size; y++) for (let x = 0; x < qr.size; x++) if (qr.get(x, y)) path += `M${x} ${y}h1v1h-1z`;
-  return <><section className="passport"><header><PetAvatar species={p.species} src={photo(p)} size={56} /><div><strong>{p.name}</strong><span>{[SPECIES[p.species], p.breed].filter(Boolean).join(', ')}</span></div></header><svg viewBox={`-3 -3 ${qr.size + 6} ${qr.size + 6}`} role="img" aria-label="QR Code do passaporte" shapeRendering="crispEdges"><rect x="-3" y="-3" width={qr.size + 6} height={qr.size + 6} fill="#fff" /><path d={path} fill="#1b2322" /></svg>{p.microchip && <p className="small">Microchip {p.microchip}</p>}</section>
+  const url = `${location.origin}/app/p/${s.token}`;
+  return <><section className="passport"><header><PetAvatar species={p.species} src={photo(p)} size={56} /><div><strong>{p.name}</strong><span>{[SPECIES[p.species], p.breed].filter(Boolean).join(', ')}</span></div></header><QrCode url={url} label="QR Code do passaporte" />{p.microchip && <p className="small">Microchip {p.microchip}</p>}</section>
     <section className="card"><Copy value={url} /><Check name="show_phone" label="Mostrar meu telefone" hint="Ajuda quem encontrar seu animal a falar com você." checked={s.show_phone} disabled={busy} onChange={(e) => put({ show_phone: e.target.checked }, 'Passaporte atualizado')} /><div className="row wrap"><a className="btn line sm" href={url} target="_blank" rel="noreferrer">Ver como os outros veem</a><Button size="sm" tone="quiet" onClick={() => setRenew(true)}>Trocar QR Code</Button><Button size="sm" tone="quiet" disabled={busy} onClick={() => put({ active: false }, 'Passaporte desativado')}>Desativar</Button></div></section>
     {renew && <Confirm title="Trocar o QR Code?" action="Trocar" onClose={() => setRenew(false)} onConfirm={() => put({ renew: true }, 'QR Code trocado')}><p>O código atual deixa de funcionar. Se ele estiver impresso em uma plaquinha, será preciso imprimir de novo.</p></Confirm>}</>;
 }

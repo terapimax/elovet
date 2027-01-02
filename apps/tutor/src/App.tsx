@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import { Bell, CalendarDays, CircleUser, House, PawPrint, Pill } from 'lucide-react';
 import { applyBrand, AuthLayout, BRAND, Button, Empty, enter, Field, Forgot, Form, Invite, Load, Loading, Login, Logo, NewPassword, post, Reset, setTimezone, Terms, TermsPage, useApi } from '@elovet/ui';
+import { scrollTop } from './device.tsx';
 import { MeCtx, type Me } from './me.ts';
 import { Account } from './pages/Account.tsx';
 import { Agenda, Book, WaitForm } from './pages/Agenda.tsx';
@@ -29,7 +30,7 @@ function Shell() {
   const q = useApi<Me>('/tutor/eu'); const me = q.data; const { pathname } = useLocation(); const petId = pathname.match(/^\/pets\/([^/]+)/)?.[1];
   const clinic = me && (me.clinics.find((c) => c.id === me.pets.find((p) => p.id === petId)?.clinic_id) ?? me.clinics[0]);
   useEffect(() => { applyBrand(clinic?.brand_color); document.title = clinic?.name ?? BRAND; }, [clinic?.brand_color, clinic?.name]);
-  useEffect(() => { scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { scrollTop(); }, [pathname]);
   if (q.error?.status === 401) return <Navigate to="/entrar" replace />;
   if (!me) return q.error ? <Empty title="Não foi possível abrir o app" action={<Button onClick={() => q.refetch()}>Tentar de novo</Button>}>{q.error.message}</Empty> : <Loading />;
   if (clinic) setTimezone(clinic.timezone);

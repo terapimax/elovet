@@ -37,9 +37,13 @@ Build da própria Vercel simulado em cópia limpa, com banco protegido por senha
 - As páginas pedem para não aparecer em buscadores (`x-robots-tag` em `scripts/vercel-build.mjs`).
 - O plano Hobby da Vercel é só para uso não comercial. Vender para clínicas exige o plano Pro ou outra hospedagem.
 
+## Formato de celular (02/01/2027)
+
+Aberto no navegador do computador, o app do tutor aparece dentro de um celular, com QR Code ao lado (`apps/tutor/src/device.tsx` e fim de `app.css`). No celular e instalado, ocupa a tela toda.
+
 ## Limites conhecidos
 - Lembretes aparecem dentro do app. Ainda não há notificação push nem envio automático por WhatsApp; os botões de WhatsApp abrem a conversa com o texto pronto.
-- O app do tutor é instalável pelo navegador (PWA). Falta empacotar para Play Store e App Store. A API já aceita token para isso (`VITE_API_URL`).
+- O app do tutor é instalável pelo navegador (PWA), com convite em Início e em Conta: um toque no Android e no computador com Chrome ou Edge, passo a passo no iPhone (a Apple não permite instalar por botão). Falta testar em aparelhos reais e empacotar para Play Store e App Store. A API já aceita token para isso (`VITE_API_URL`).
 - Recuperação de senha precisa de `SMTP_URL`. Sem isso, o e-mail vai para `.data/emails`.
 - Receitas não têm assinatura digital ICP-Brasil nem geração de PDF.
 - Arquivos ficam no PostgreSQL (até 8 MB). Trocar por armazenamento de objetos antes de ganhar volume.

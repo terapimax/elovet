@@ -1,2 +1,58 @@
-{ "name": "EloVet", "short_name": "EloVet", "description": "Saúde e cuidados dos seus animais", "lang": "pt-BR", "start_url": "/app/", "scope": "/app/", "display": "standalone", "background_color": "#f9f5ec", "theme_color": "#f9f5ec",
-  "icons": [{ "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }
+{
+  "id": "/app/",
+  "name": "EloVet",
+  "short_name": "EloVet",
+  "description": "Saúde e cuidados dos seus animais",
+  "lang": "pt-BR",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#f9f5ec",
+  "theme_color": "#f9f5ec",
+  "icons": [
+    {
+      "src": "/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "lifestyle",
+    "health"
+  ],
+  "screenshots": [
+    {
+      "src": "/app/telas/app-inicio.png",
+      "sizes": "585x1266",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Seus animais e os cuidados do dia"
+    },
+    {
+      "src": "/app/telas/app-cuidados.png",
+      "sizes": "585x1266",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Doses do dia"
+    },
+    {
+      "src": "/app/telas/app-vacinas.png",
+      "sizes": "585x1266",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Carteira de vacinação"
+    }
+  ]
+}
