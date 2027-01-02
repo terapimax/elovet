@@ -19,7 +19,7 @@ app.use(secureHeaders({
   referrerPolicy: 'same-origin',
 }));
 app.use('/api/*', cors({ origin: (o) => (env.ALLOWED_ORIGINS.includes(o) ? o : null), allowHeaders: ['content-type', 'authorization', 'x-elovet'], allowMethods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'] }));
-app.use('/api/*', bodyLimit({ maxSize: 9 * 1024 * 1024, onError: (c) => c.json({ error: 'O arquivo passa de 8 MB. Envie uma versão menor.', code: 'tamanho' }, 413) }));
+app.use('/api/*', bodyLimit({ maxSize: (env.MAX_UPLOAD_MB + 1) * 1024 * 1024, onError: (c) => c.json({ error: `O arquivo passa de ${env.MAX_UPLOAD_MB} MB. Envie uma versão menor.`, code: 'tamanho' }, 413) }));
 // Um site externo não consegue enviar este cabeçalho sem passar pelo CORS, o que barra CSRF.
 app.use('/api/*', async (c, next) => {
   if (!['GET', 'HEAD', 'OPTIONS'].includes(c.req.method) && !c.req.header('x-elovet')) throw new Fail(403, 'Origem da requisição não reconhecida.', 'origem');

@@ -31,6 +31,12 @@ export class Db {
   }
 }
 
+/** Impede a API de subir com um papel que ignora o isolamento entre clínicas. */
+export async function assertRestrictedRole() {
+  const me = (await pool.query('select rolsuper or rolbypassrls as unsafe from pg_roles where rolname = current_user')).rows[0];
+  if (!me || me.unsafe) throw new Error('DATABASE_URL usa um papel que ignora o isolamento entre clínicas. Use o papel criado por "npm run migrate".');
+}
+
 /** Dados globais: usuários, sessões, convites, vínculos. */
 export const root = new Db(pool);
 

@@ -17,6 +17,16 @@ Especificação principal: a mensagem inicial do projeto. O arquivo `Prompt-Clau
 
 Recuperação de vaga: um cancelamento oferece o horário ao primeiro da fila que caiba nele; recusa ou prazo vencido passa ao próximo.
 
+## Publicação na Vercel (preparada em 02/01/2027)
+
+Build da própria Vercel simulado em cópia limpa, com banco protegido por senha e dono sem superusuário, como no Neon. Falta conferir no ar.
+
+- A rotina de avisos roda quando alguém usa o sistema, no máximo uma vez por minuto. Se ninguém abrir, o aviso de uma dose pode não ser gerado. Antes de clínicas reais, usar um agendador.
+- Arquivos de até 4 MB (limite da Vercel). Fotos grandes são reduzidas no aparelho antes do envio.
+- Sem `SMTP_URL`, a recuperação de senha avisa que não está ativa.
+- As páginas pedem para não aparecer em buscadores (`x-robots-tag` em `scripts/vercel-build.mjs`).
+- O plano Hobby da Vercel é só para uso não comercial. Vender para clínicas exige o plano Pro ou outra hospedagem.
+
 ## Limites conhecidos
 - Lembretes aparecem dentro do app. Ainda não há notificação push nem envio automático por WhatsApp; os botões de WhatsApp abrem a conversa com o texto pronto.
 - O app do tutor é instalável pelo navegador (PWA). Falta empacotar para Play Store e App Store. A API já aceita token para isso (`VITE_API_URL`).

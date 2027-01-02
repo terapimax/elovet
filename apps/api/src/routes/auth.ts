@@ -1,3 +1,4 @@
+import { waitUntil } from '@vercel/functions';
 import { Hono, type Context } from 'hono';
 import { z } from 'zod';
 import { clearThrottle, clientIp, closeSession, dummyVerify, hashPassword, newToken, openSession, throttle, tokenHash, verifyPassword } from '../auth.ts';
@@ -5,7 +6,7 @@ import { BRAND } from '../brand.ts';
 import { inClinic, root, tx, type Db, type Row } from '../db.ts';
 import { env } from '../env.ts';
 import { Fail, body, email, notFound, opt, password, text } from '../http.ts';
-import { sendMail } from '../mail.ts';
+import { mailEnabled, sendMail } from '../mail.ts';
 import { notifyPet, task } from '../notify.ts';
 
 export const TERMS_VERSION = '2027-01';
@@ -90,6 +91,7 @@ auth.post('/sair', async (c) => {
 });
 
 auth.post('/esqueci', async (c) => {
+  if (!mailEnabled) throw new Fail(503, 'A recuperação de senha por e-mail ainda não está ativa neste ambiente.', 'email');
   const b = await body(c, z.object({ email, scope }));
   await throttle(`rec:${b.email}`, 3, 60);
   await throttle(`rec-ip:${clientIp(c)}`, 20, 60);
@@ -99,8 +101,8 @@ auth.post('/esqueci', async (c) => {
     await root.run(`insert into password_resets values ($1,$2,$3, now() + interval '1 hour')`, [tokenHash(t), u.id, b.scope]);
     const link = `${env.PUBLIC_URL}${b.scope === 'tutor' ? '/app' : ''}/redefinir/${t}`;
     // Sem esperar o envio: o tempo de resposta não pode indicar que a conta existe.
-    sendMail(b.email, `Redefinir sua senha no ${BRAND}`, `Olá, ${u.name}.\n\nPara criar uma nova senha, acesse o link abaixo em até 1 hora:\n${link}\n\nSe você não pediu isso, ignore esta mensagem.`)
-      .catch((e) => console.error('falha ao enviar e-mail', e.message));
+    waitUntil(sendMail(b.email, `Redefinir sua senha no ${BRAND}`, `Olá, ${u.name}.\n\nPara criar uma nova senha, acesse o link abaixo em até 1 hora:\n${link}\n\nSe você não pediu isso, ignore esta mensagem.`)
+      .catch((e) => console.error('falha ao enviar e-mail', e.message)));
   }
   return c.json({});
 });

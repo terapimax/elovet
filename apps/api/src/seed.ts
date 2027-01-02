@@ -76,7 +76,7 @@ await helena('POST', `/clinica/internacoes/${stay.id}/boletins`, { condition: 'm
 await app_['Rui Prado']!('POST', '/tutor/lista-espera', { pet_id: pet.Thor, service_id: svc.Consulta, date_from: day(0), date_to: day(14), period: 'qualquer' });
 await tick();
 await inClinic(me.clinic.id, (db) => db.run(`update tasks set done_at=now() where kind='cadastro'`));
-console.log(`\nDemonstração pronta. Senha de todas as contas: ${PW}
+console.log(`\nDemonstração pronta. Senha de todas as contas: ${process.env.VERCEL ? 'a definida em DEMO_PASSWORD' : PW}
   Painel:     helena@demo.elovet (administradora e veterinária), tomas@demo.elovet (veterinário), livia@demo.elovet (recepção)
   Aplicativo: marina@demo.elovet (tutora), pedro@demo.elovet (familiar), rui@demo.elovet (tutor com internação)`);
 await pool.end();

@@ -17,6 +17,8 @@ export async function migrate(ownerUrl: string, appUrl: string) {
     const exists = await db.query('select 1 from pg_roles where rolname = $1', [role]);
     if (!exists.rowCount)
       await db.query(`create role ${pg.escapeIdentifier(role)} login nosuperuser nobypassrls nocreatedb nocreaterole password ${pg.escapeLiteral(password)}`);
+    else if (process.env.VERCEL) // A senha do dono pode ter sido trocada no painel do banco.
+      await db.query(`alter role ${pg.escapeIdentifier(role)} password ${pg.escapeLiteral(password)}`);
 
     await db.query('create table if not exists schema_migrations (name text primary key, at timestamptz not null default now())');
     const done = new Set((await db.query('select name from schema_migrations')).rows.map((r) => r.name));

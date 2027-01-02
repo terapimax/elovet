@@ -20,13 +20,28 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
   try { res = await fetch(`${BASE}/api${path}`, { method, headers, body: form ? body : body === undefined ? undefined : JSON.stringify(body) }); }
   catch { throw new ApiError(0, 'Sem conexão. Verifique a internet e tente de novo.', 'rede'); }
   const data = await res.json().catch(() => null);
+  if (res.status === 413 && !data) throw new ApiError(413, 'O arquivo é grande demais. Envie uma versão menor.', 'tamanho');
   if (!res.ok) throw new ApiError(res.status, data?.error ?? 'Não foi possível concluir. Tente de novo.', data?.code ?? 'erro');
   if (native && data?.token) localStorage.setItem(KEY, data.token);
   return data;
 }
 export const post = <T = any>(p: string, b: unknown = {}) => api<T>('POST', p, b);
 export const signOut = async (scope: 'clinica' | 'tutor') => { await post('/auth/sair', { scope }).catch(() => {}); localStorage.removeItem(KEY); };
-export const upload = (path: string, file: File) => { const f = new FormData(); f.set('arquivo', file); return api('POST', path, f); };
+/** Fotos de celular passam fácil do limite de envio. Reduz só as grandes, antes de enviar. */
+async function shrink(file: File) {
+  if (!file.type.startsWith('image/') || file.size < 3.5 * 1024 * 1024) return file;
+  try {
+    const img = await createImageBitmap(file);
+    const k = Math.min(1, 2400 / Math.max(img.width, img.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+    const g = cv.getContext('2d')!;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+    const b = await new Promise<Blob | null>((ok) => cv.toBlob(ok, 'image/jpeg', 0.88));
+    return b && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file;
+  } catch { return file; }
+}
+export const upload = async (path: string, file: File) => { const f = new FormData(); f.set('arquivo', await shrink(file)); return api('POST', path, f); };
 export const publicUrl = (path: string) => `${BASE}/api${path}`;
 /** Endereço de um arquivo protegido. No app nativo, o arquivo é baixado com o token. */
 export async function fileUrl(path: string) {

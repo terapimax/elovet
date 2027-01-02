@@ -43,6 +43,17 @@ Esse exemplo aceita conexões sem senha e serve só para desenvolvimento. O `npm
 
 Desenvolvimento com recarga: `npm run dev:api`, `npm run dev:clinica` (porta 5173) e `npm run dev:tutor` (porta 5174, em `/app/`).
 
+## Publicar na Vercel
+
+O `vercel.json` já define tudo: as telas vão para a CDN e a API vira uma função em São Paulo (`scripts/vercel-build.mjs`).
+
+1. Importe o repositório com **Application Preset: Other** e **Root Directory: ./**.
+2. Em **Environment Variables**, crie `DEMO_PASSWORD` (10 caracteres ou mais) se quiser os dados de demonstração. Não use a senha local, que é pública.
+3. Publique. Depois, em **Storage**, crie um banco **Neon** na região de São Paulo e conecte ao projeto.
+4. Em **Deployments**, use **Redeploy** na publicação mais recente. Ela cria as tabelas, o papel restrito e a demonstração.
+
+Só publicações de produção alteram o banco. Opcional: `SMTP_URL` e `MAIL_FROM` para a recuperação de senha.
+
 ## Testar
 
 ```sh
